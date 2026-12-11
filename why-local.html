@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Local LLMs Matter | Local LLM Lab</title>
+  <meta name="description" content="Privacy, offline use, and cost benefits of running AI locally, plus the honest tradeoffs.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Local LLM Lab</a>
+    <nav class="nav-band" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html">LLM Basics</a></li>
+        <li><a href="local.html">On Your Computer</a></li>
+        <li><a href="checker.html">Hardware Checker</a></li>
+        <li><a href="why-local.html" aria-current="page">Why Local?</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <h1>Why local LLMs matter</h1>
+    </div>
+
+    <section class="panel" aria-labelledby="benefits-heading">
+      <h2 id="benefits-heading">Benefits</h2>
+      <div class="card-grid two-col">
+        <article class="card">
+          <h3>Privacy</h3>
+          <p>Your prompts and files stay on your computer. Nothing is sent to an AI company.</p>
+        </article>
+        <article class="card">
+          <h3>Customization</h3>
+          <p>Open models like Llama and Qwen can be fine-tuned with your own data.</p>
+        </article>
+        <article class="card">
+          <h3>Works offline</h3>
+          <p>Once a model is downloaded, it runs without internet, on a plane or anywhere with bad Wi-Fi.</p>
+        </article>
+        <article class="card">
+          <h3>Control</h3>
+          <p>You pick the model, its settings and when it updates. No outages or usage limits.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">How I use local models</h2>
+      <p>Note, clicking these images will take you out of this website to my other projects.</p>
+      <p>
+        I match the model size to the task: a small 3B model for quick practice,
+        and an 8B model for longer writing.
+      </p>
+      <div class="example-list">
+        <figure class="example">
+          <a class="example-link" href="https://isaac21st.github.io/learner-as-a-teacher/">
+            <img src="images/learner-as-a-teacher-llama-3b.jpg" width="1200" height="692"
+                 alt="Open Learner as a Teacher, my language learning app. Screenshot of its home page: the heading reads Small lessons, Real conversations, with a Continue lesson button. A Next up card shows the Mandarin word nǐ hǎo, meaning Hello, with playback speeds of 0.5x and 0.75x. Below, Mandarin is picked from six languages: English, Mandarin, French, Hindi, Indonesian and Spanish.">
+          </a>
+          <figcaption>
+            <strong>Learner as a Teacher, with Llama 3B</strong>
+            <span class="example-text">
+              I decided to make a language learning app that trains even smaller AI tutors.
+              Building it is also how I am learning things: how LLMs actually work, and how
+              people, including myself, learn languages.
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="example">
+          <a class="example-link" href="https://isaac21st.github.io/Project_Tailor/">
+            <img src="images/tailor-desk-qwen-8b.jpg" width="1200" height="598"
+                 alt="Open Tailor Desk, my resume tailoring tool. Screenshot showing a status of Server ready, local model on. The Postings tab lists two saved roles, a Business Analyst role at Amazon and a Product Manager role at Apple, each with a tailored resume. A side panel counts 2 postings, 2 tailored, 0 applied and 0 interviews.">
+          </a>
+          <figcaption>
+            <strong>Tailor Desk, with Qwen 8B</strong>
+            <span class="example-text">
+              Applying for jobs takes hours: the same details typed into form after form, a
+              resume reworked for every posting, and the same questions answered again and again.
+              Done by hand, it crowds out everything else and wears you down. I built the resume
+              tailoring so the applications keep moving while I do other work, without burning
+              myself out.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="build-heading">
+      <h2 id="build-heading">How I build and train my tools</h2>
+      <ol class="flow">
+        <li>
+          <img src="images/logo-chatgpt.svg" width="60" height="60" alt="ChatGPT logo">
+          <h3>Plan</h3>
+          <p>ChatGPT helps me structure the project and plan.</p>
+        </li>
+        <li>
+          <img src="images/logo-claude.svg" width="60" height="60" alt="Claude logo">
+          <h3>Build</h3>
+          <p>Claude writes and changes the code.</p>
+        </li>
+        <li>
+          <img src="images/icon-terminal.svg" width="60" height="60" alt="Terminal icon">
+          <h3>Check</h3>
+          <p>I run it in my MacBook terminal and look at the output.</p>
+        </li>
+        <li>
+          <img src="images/icon-repeat.svg" width="60" height="60" alt="Repeat icon">
+          <h3>Repeat</h3>
+          <p>Fix what's off and go again.</p>
+        </li>
+      </ol>
+      <p class="note">ChatGPT and Claude logos belong to OpenAI and Anthropic.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="tradeoffs-heading">
+      <h2 id="tradeoffs-heading">Tradeoffs</h2>
+      <ul>
+        <li>No live internet: it can't look up today's news, prices or anything newer than its training.</li>
+        <li>Your computer's memory sets the limit. Bigger models need more and may run slowly.</li>
+        <li>Small local models are less capable than big cloud models like ChatGPT, and they can make up facts.</li>
+        <li>You do the upkeep: downloading models, updating them and managing storage.</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="train-heading">
+      <h2 id="train-heading">Run, fine-tune or train?</h2>
+      <p>On a laptop you can run and fine-tune models. Training a new one from scratch is a different job.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">What it means</th>
+              <th scope="col">On a laptop?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Run</th>
+              <td>Download an existing model and use it</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Fine-tune</th>
+              <td>Train an existing model a bit more on your own data</td>
+              <td>Yes, for smaller models</td>
+            </tr>
+            <tr>
+              <th scope="row">Train from scratch</th>
+              <td>Build a brand new model from nothing</td>
+              <td>No, this takes data centers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Which to fine-tune?</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Family</th>
+              <th scope="col">Pros</th>
+              <th scope="col">Cons</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Llama</th>
+              <td>Most guides and tools. Sizes from 1B.</td>
+              <td>Meta's license, sign in to download</td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen</th>
+              <td>Apache 2.0. Strong at coding and languages.</td>
+              <td>"Thinking" mode makes replies slower unless turned off</td>
+            </tr>
+            <tr>
+              <th scope="row">Gemma</th>
+              <td>Apache 2.0. Small sizes that read images and audio.</td>
+              <td>E4B needs more memory than its name: 8B in total</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Start small: fine-tune a 1-4B model first.</p>
+
+      <h3>Download a model to run</h3>
+      <p>Want to try running one? These are the official download pages on Hugging Face. The Llama pages ask you to log in and accept Meta's license first.</p>
+      <ul class="resources">
+        <li>
+          <a href="https://huggingface.co/meta-llama/Llama-3.2-1B">Llama 3.2 1B (Meta)</a>
+          <p>The smallest Llama. 1.23B parameters, 128K context, Llama 3.2 Community License.</p>
+        </li>
+        <li>
+          <a href="https://huggingface.co/meta-llama/Llama-3.1-8B">Llama 3.1 8B (Meta)</a>
+          <p>8B parameters, 128K context, Llama 3.1 Community License. Also comes in 70B and 405B.</p>
+        </li>
+        <li>
+          <a href="https://huggingface.co/Qwen/Qwen3-8B">Qwen3 8B (Alibaba)</a>
+          <p>8.2B parameters, 32K context (up to 131K with extra settings), Apache 2.0 license. Can switch between a slower "thinking" mode and a quick-answer mode.</p>
+        </li>
+        <li>
+          <a href="https://huggingface.co/google/gemma-4-E4B">Gemma 4 E4B (Google)</a>
+          <p>The "E" means effective: it works like a 4.5B model but is 8B counting its embeddings. 128K context, Apache 2.0 license. It can read text, images and audio.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Where I learned this</h2>
+      <ul class="resources">
+        <li>
+          <a href="https://www.ibm.com/think/topics/llm-parameters">What are LLM parameters?</a>
+          <p>An IBM article by Ivan Belcic and Cole Stryker. It explains weights and biases, why some models have billions of parameters, and settings like temperature.</p>
+        </li>
+        <li>
+          <a href="https://ollama.com/library">Ollama model library</a>
+          <p>Model families, sizes and download sizes. I used it to check every number on page 1.</p>
+        </li>
+        <li>
+          <a href="https://docs.ollama.com/faq">Ollama FAQ</a>
+          <p>How to tell if a model is running on the GPU, the CPU, or split across both.</p>
+        </li>
+        <li>
+          <a href="https://huggingface.co/blog/daya-shankar/open-source-llm-models-to-run-locally">The best open source and open-weight LLM models to run locally in 2026</a>
+          <p>A Hugging Face community article by Daya Shankar that matches model sizes to hardware. Its tiers line up with the checker.</p>
+        </li>
+        <li>
+          <a href="https://dasroot.net/posts/2026/01/llm-model-selection-guide-qwen-mistral-llama-gemma/">LLM Model Selection Guide: Qwen, Mistral, Llama, and Gemma Compared</a>
+          <p>A Dasroot guide (February 2026) on what Qwen, Llama and Gemma are each good at. I used it for "Which one to pick?" on page 1.</p>
+        </li>
+        <li>
+          <a href="https://osxdaily.com/2025/05/07/how-to-increase-vram-allocation-on-apple-silicon-mac/">How to increase VRAM allocation on Apple Silicon Mac</a>
+          <p>OSXDaily guide explaining why a Mac's GPU can only use part of its memory.</p>
+        </li>
+      </ul>
+
+      <h3>Image credits</h3>
+      <p>Pictures and logos used on the site.</p>
+      <ul class="resources">
+        <li>
+          <a href="https://commons.wikimedia.org/wiki/File:ChatGPT_logo.svg">ChatGPT logo (Wikimedia Commons)</a>
+          <p>Public domain. Used in "How I build and train my tools".</p>
+        </li>
+        <li>
+          <a href="https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg">Claude symbol (Wikimedia Commons)</a>
+          <p>CC0. Used in "How I build and train my tools".</p>
+        </li>
+        <li>
+          <a href="https://pngimg.com/image/48860">MacBook (PNGimg)</a>
+          <p>The Apple Silicon Mac picture.</p>
+        </li>
+        <li>
+          <a href="https://www.microsoft.com/en-gb/surface/devices/surface-laptop">Surface Laptop (Microsoft)</a>
+          <p>The Windows laptop picture, for Windows without a GPU.</p>
+        </li>
+        <li>
+          <a href="https://gizmodo.com/how-to-tell-what-gpu-you-have-amd-nvidia-intel-1851378333">How to tell what GPU you have (Gizmodo)</a>
+          <p>The GeForce RTX graphics card picture, for Windows with a GPU.</p>
+        </li>
+      </ul>
+    </section>
+
+    <p class="next-link"><a href="checker.html">Back to the hardware checker</a></p>
+  </main>
+
+  <button id="to-top" class="to-top" type="button" hidden>Back to top</button>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Local LLM Lab. A SI 539 project by Isaac Tung.</p>
+    <p>Model sizes and hardware advice are estimates and change as new models come out.</p>
+  </footer>
+</body>
+</html>

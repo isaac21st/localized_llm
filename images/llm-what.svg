@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="760" height="280" fill="#ffffff"/>
+  <g font-family="system-ui, 'Segoe UI', Roboto, sans-serif" fill="#222222">
+
+    <!-- Prompt -->
+    <rect x="20" y="70" width="190" height="140" rx="10" fill="#f3f3f3" stroke="#d6d6d6" stroke-width="2"/>
+    <text x="36" y="98" font-size="13" font-weight="700" fill="#595959">Your prompt</text>
+    <text font-size="15">
+      <tspan x="36" y="126">"Write a short</tspan>
+      <tspan x="36" dy="20">email asking my</tspan>
+      <tspan x="36" dy="20">professor for an</tspan>
+      <tspan x="36" dy="20">extension."</tspan>
+    </text>
+
+    <line x1="215" y1="140" x2="262" y2="140" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Model -->
+    <rect x="270" y="40" width="220" height="200" rx="12" fill="#f3f3f3" stroke="#111111" stroke-width="2"/>
+    <text x="380" y="66" font-size="16" font-weight="700" text-anchor="middle">The model</text>
+    <g stroke="#111111" stroke-opacity="0.35" stroke-width="1.5">
+      <line x1="320" y1="100" x2="380" y2="90"/><line x1="320" y1="100" x2="380" y2="123"/><line x1="320" y1="100" x2="380" y2="157"/><line x1="320" y1="100" x2="380" y2="190"/>
+      <line x1="320" y1="140" x2="380" y2="90"/><line x1="320" y1="140" x2="380" y2="123"/><line x1="320" y1="140" x2="380" y2="157"/><line x1="320" y1="140" x2="380" y2="190"/>
+      <line x1="320" y1="180" x2="380" y2="90"/><line x1="320" y1="180" x2="380" y2="123"/><line x1="320" y1="180" x2="380" y2="157"/><line x1="320" y1="180" x2="380" y2="190"/>
+      <line x1="380" y1="90" x2="440" y2="100"/><line x1="380" y1="90" x2="440" y2="140"/><line x1="380" y1="90" x2="440" y2="180"/>
+      <line x1="380" y1="123" x2="440" y2="100"/><line x1="380" y1="123" x2="440" y2="140"/><line x1="380" y1="123" x2="440" y2="180"/>
+      <line x1="380" y1="157" x2="440" y2="100"/><line x1="380" y1="157" x2="440" y2="140"/><line x1="380" y1="157" x2="440" y2="180"/>
+      <line x1="380" y1="190" x2="440" y2="100"/><line x1="380" y1="190" x2="440" y2="140"/><line x1="380" y1="190" x2="440" y2="180"/>
+    </g>
+    <g fill="#111111">
+      <circle cx="320" cy="100" r="7"/><circle cx="320" cy="140" r="7"/><circle cx="320" cy="180" r="7"/>
+      <circle cx="380" cy="90" r="7"/><circle cx="380" cy="123" r="7"/><circle cx="380" cy="157" r="7"/><circle cx="380" cy="190" r="7"/>
+      <circle cx="440" cy="100" r="7"/><circle cx="440" cy="140" r="7"/><circle cx="440" cy="180" r="7"/>
+    </g>
+    <text x="380" y="224" font-size="13" text-anchor="middle" fill="#595959">billions of learned numbers</text>
+
+    <line x1="495" y1="140" x2="542" y2="140" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- Reply -->
+    <rect x="550" y="70" width="190" height="140" rx="10" fill="#f3f3f3" stroke="#d6d6d6" stroke-width="2"/>
+    <text x="566" y="98" font-size="13" font-weight="700" fill="#595959">The reply</text>
+    <text font-size="15">
+      <tspan x="566" y="126">"Hi Professor Lee,</tspan>
+      <tspan x="566" dy="20">I'm writing to ask</tspan>
+      <tspan x="566" dy="20">if I could have a</tspan>
+      <tspan x="566" dy="20">few more days..."</tspan>
+    </text>
+    <text x="645" y="234" font-size="13" text-anchor="middle" fill="#595959">written one word at a time</text>
+  </g>
+</svg>

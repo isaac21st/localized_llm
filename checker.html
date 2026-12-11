@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware Checker | Local LLM Lab</title>
+  <meta name="description" content="Enter your computer type and memory to see which LLM sizes it can run.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/checker.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Local LLM Lab</a>
+    <nav class="nav-band" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html">LLM Basics</a></li>
+        <li><a href="local.html">On Your Computer</a></li>
+        <li><a href="checker.html" aria-current="page">Hardware Checker</a></li>
+        <li><a href="why-local.html">Why Local?</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <h1>Hardware checker</h1>
+      <p>Enter your computer type and memory to get a rough idea of which model sizes it can run.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Your computer</h2>
+      <form id="checker-form" class="checker-form" novalidate>
+        <fieldset>
+          <legend>What kind of computer do you have?</legend>
+          <div class="radio">
+            <input type="radio" id="type-mac" name="computer-type" value="mac" checked>
+            <label for="type-mac">Apple Silicon Mac</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="type-gpu" name="computer-type" value="windows-gpu">
+            <label for="type-gpu">Windows + GPU</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="type-cpu" name="computer-type" value="windows-cpu">
+            <label for="type-cpu">Windows, no GPU</label>
+          </div>
+        </fieldset>
+
+        <figure class="device-preview">
+          <img id="device-image" src="images/device-mac.png" width="1000" height="577"
+               alt="A MacBook laptop">
+          <figcaption>
+            <span id="device-caption">Apple Silicon Mac: one shared memory pool for the CPU and GPU.</span>
+            <span class="credit">Image: <a id="device-credit" href="https://pngimg.com/image/48860">PNGimg</a></span>
+          </figcaption>
+        </figure>
+
+        <fieldset aria-describedby="memory-hint memory-error">
+          <legend id="memory-label">How much total memory does it have?</legend>
+          <p id="memory-hint" class="hint">Apple menu &gt; About This Mac &gt; Memory.</p>
+          <div class="radio">
+            <input type="radio" id="mem-2" name="memory" value="2">
+            <label for="mem-2">2 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-4" name="memory" value="4">
+            <label for="mem-4">4 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-6" name="memory" value="6">
+            <label for="mem-6">6 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-8" name="memory" value="8">
+            <label for="mem-8">8 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-12" name="memory" value="12">
+            <label for="mem-12">12 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-16" name="memory" value="16">
+            <label for="mem-16">16 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-24" name="memory" value="24">
+            <label for="mem-24">24 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-32" name="memory" value="32">
+            <label for="mem-32">32 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-48" name="memory" value="48">
+            <label for="mem-48">48 GB</label>
+          </div>
+          <div class="radio">
+            <input type="radio" id="mem-64" name="memory" value="64">
+            <label for="mem-64">64 GB</label>
+          </div>
+          <p id="memory-error" class="error" hidden></p>
+        </fieldset>
+
+        <button type="submit">Check my computer</button>
+      </form>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="find-heading">
+      <h2 id="find-heading">How to check your memory</h2>
+      <p>Both computers have an app called System Information.</p>
+      <div class="sysinfo-grid">
+        <figure>
+          <img src="images/mac-sysinfo.svg" width="520" height="260"
+               alt="Mac System Information window, Hardware Overview, with the line Memory: 16 GB highlighted.">
+          <figcaption><strong>Mac:</strong> hold Option, click the Apple menu, then System Information. Look at Memory.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/windows-sysinfo.png" width="680" height="186"
+               alt="Windows System Information on my Surface Laptop, with the line Installed Physical Memory: 16.0 GB highlighted.">
+          <figcaption><strong>Windows:</strong> search Start for System Information. Look at Installed Physical Memory. (My Surface Laptop.)</figcaption>
+        </figure>
+      </div>
+      <p class="note">Windows GPU memory: press Ctrl + Shift + Esc, then Performance &gt; GPU &gt; Dedicated GPU memory.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="train-check-heading">
+      <h2 id="train-check-heading">Can it train a model?</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Fine-tuning a small model on your own computer</caption>
+          <thead>
+            <tr><th scope="col">Computer</th><th scope="col">Can it train?</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Apple Silicon Mac</th><td>Yes, small models</td></tr>
+            <tr><th scope="row">Windows + GPU</th><td>Yes, small models</td></tr>
+            <tr><th scope="row">Windows, no GPU</th><td>No, far too slow</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Why? The technical part</summary>
+        <ul>
+          <li>Training needs several times more memory than running, because it also stores how every number should change.</li>
+          <li>A GPU does thousands of calculations at once. A CPU does only a few, so training on it can take days.</li>
+          <li>Training tools are built for NVIDIA GPUs (CUDA) and Apple Silicon (MLX), not for CPUs alone.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="how-heading">
+      <h2 id="how-heading">How the checker works</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Step 1: usable memory</caption>
+          <thead>
+            <tr><th scope="col">Computer type</th><th scope="col">Usable memory for the model</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Apple Silicon Mac</th><td>Total memory &times; 0.7</td></tr>
+            <tr><th scope="row">Windows with a dedicated GPU</th><td>GPU VRAM</td></tr>
+            <tr><th scope="row">Windows without a GPU</th><td>About half of system RAM (runs slowly)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="diagram">
+        <img src="images/size-fits.svg" width="760" height="430"
+             alt="Bar chart of usable memory needed by model size, with the computer each fits on. 1B, about 1.3 GB, any laptop. 3-4B, about 2.5 GB, an 8 GB laptop. 8B, about 5 GB, a 16 GB laptop. 12-14B, about 9 GB, a 24 GB Mac or 16 GB GPU. 27-32B, about 20 GB, a 48 GB Mac or 24 GB GPU. 70B, about 43 GB, a 64 GB Mac.">
+        <figcaption>Usable memory each size needs.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>Step 2: recommended size</caption>
+          <thead>
+            <tr><th scope="col">Usable memory</th><th scope="col">Recommendation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>44 GB or more</td><td>Up to 70B</td></tr>
+            <tr><td>24 GB or more</td><td>Up to 27-32B</td></tr>
+            <tr><td>12 GB or more</td><td>Up to 12-14B</td></tr>
+            <tr><td>6 GB or more</td><td>Up to 8B</td></tr>
+            <tr><td>3 GB or more</td><td>3-4B</td></tr>
+            <tr><td>Less than 3 GB</td><td>1B</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        These rules are simplifications for teaching. Thresholds are based on 4-bit model
+        downloads from Ollama.
+      </p>
+    </section>
+
+    <p class="next-link"><a href="why-local.html">Next: why run AI locally?</a></p>
+  </main>
+
+  <button id="to-top" class="to-top" type="button" hidden>Back to top</button>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Local LLM Lab. A SI 539 project by Isaac Tung.</p>
+    <p>Model sizes and hardware advice are estimates and change as new models come out.</p>
+  </footer>
+</body>
+</html>

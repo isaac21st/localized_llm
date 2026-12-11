@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260">
+  <defs>
+    <clipPath id="bar"><rect x="360" y="160" width="320" height="50" rx="8"/></clipPath>
+  </defs>
+  <rect width="720" height="260" fill="#ffffff"/>
+
+  <!-- Generic light-gray Windows laptop -->
+  <rect x="40" y="40" width="250" height="165" rx="6" fill="#b9bdc2" stroke="#8a9096" stroke-width="2"/>
+  <rect x="48" y="48" width="234" height="149" rx="2" fill="#0f1a24"/>
+  <path d="M15 208 H315 L303 226 H27 Z" fill="#c6c9cd" stroke="#8a9096" stroke-width="2"/>
+  <rect x="140" y="208" width="50" height="5" rx="2" fill="#8a9096"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="12">
+    <text x="58" y="84" fill="#d6d6d6">C:\&gt; ollama run llama3.2:1b</text>
+    <text x="58" y="104" fill="#e6edf5">&gt;&gt;&gt; Send a message</text>
+  </g>
+
+  <g font-family="system-ui, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="360" y="50" width="320" height="52" rx="6" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+    <text x="520" y="82" font-size="16" font-weight="700" fill="#222222">CPU does all the work</text>
+    <line x1="520" y1="102" x2="520" y2="160" stroke="#595959" stroke-width="3"/>
+
+    <rect x="360" y="160" width="320" height="50" rx="8" fill="#ffffff"/>
+    <rect x="360" y="160" width="160" height="50" fill="#111111" clip-path="url(#bar)"/>
+    <rect x="360" y="160" width="320" height="50" rx="8" fill="none" stroke="#111111" stroke-width="2"/>
+    <text x="440" y="190" font-size="14" font-weight="700" fill="#ffffff">~half for the model</text>
+    <text x="600" y="190" font-size="13" fill="#595959">Windows + apps</text>
+    <text x="520" y="238" font-size="13" fill="#595959">System RAM only: fine for small models, but slow</text>
+  </g>
+</svg>

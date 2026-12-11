@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Usable memory each model size needs, and what computer it fits on</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="760" height="430" fill="#ffffff"/>
+
+  <!-- tradeoff arrow -->
+  <line x1="150" y1="40" x2="720" y2="40" stroke="#111111" stroke-width="3" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="150" y="70" font-size="16" fill="#333333">Smaller: faster, less memory</text>
+  <text x="720" y="70" font-size="16" fill="#333333" text-anchor="end">Bigger: smarter, more memory</text>
+
+  <!-- column headings -->
+  <text x="40" y="112" font-size="14" font-weight="700" fill="#595959" letter-spacing="1">SIZE</text>
+  <text x="150" y="112" font-size="14" font-weight="700" fill="#595959" letter-spacing="1">USABLE MEMORY NEEDED · FITS ON</text>
+  <line x1="40" y1="122" x2="720" y2="122" stroke="#d6d6d6" stroke-width="2"/>
+
+  <!-- rows: bar width = GB x 7 -->
+  <g font-size="17" fill="#111111">
+    <text x="40" y="153" font-weight="700">1B</text>
+    <rect x="150" y="135" width="9" height="26" fill="#111111"/>
+    <text x="171" y="154">~1.3 GB · any laptop</text>
+
+    <text x="40" y="203" font-weight="700">3-4B</text>
+    <rect x="150" y="185" width="18" height="26" fill="#111111"/>
+    <text x="180" y="204">~2.5 GB · 8 GB laptop</text>
+
+    <text x="40" y="253" font-weight="700">8B</text>
+    <rect x="150" y="235" width="35" height="26" fill="#111111"/>
+    <text x="197" y="254">~5 GB · 16 GB laptop</text>
+
+    <text x="40" y="303" font-weight="700">12-14B</text>
+    <rect x="150" y="285" width="63" height="26" fill="#111111"/>
+    <text x="225" y="304">~9 GB · 24 GB Mac or 16 GB GPU</text>
+
+    <text x="40" y="353" font-weight="700">27-32B</text>
+    <rect x="150" y="335" width="140" height="26" fill="#111111"/>
+    <text x="302" y="354">~20 GB · 48 GB Mac or 24 GB GPU</text>
+
+    <text x="40" y="403" font-weight="700">70B</text>
+    <rect x="150" y="385" width="301" height="26" fill="#111111"/>
+    <text x="463" y="404">~43 GB · 64 GB Mac</text>
+  </g>
+</svg>

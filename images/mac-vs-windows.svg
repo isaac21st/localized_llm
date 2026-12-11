@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>MacBook vs. Windows PC: one shared memory pool vs. two separate memory pools</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" fill="#ffffff"/>
+  <line x1="600" y1="30" x2="600" y2="650" stroke="#d6d6d6" stroke-width="2"/>
+
+  <!-- ===== MacBook side ===== -->
+  <text x="290" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#111111">MacBook</text>
+  <text x="290" y="82" text-anchor="middle" font-size="18" fill="#595959">Apple Silicon</text>
+
+  <!-- laptop -->
+  <rect x="170" y="104" width="240" height="140" rx="12" fill="#111111"/>
+  <rect x="182" y="116" width="216" height="116" rx="4" fill="#2b2b2b"/>
+  <path d="M140 250 H440 L456 270 H124 Z" fill="#d6d6d6" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- CPU + GPU -->
+  <rect x="170" y="300" width="110" height="52" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="225" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#111111">CPU</text>
+  <rect x="300" y="300" width="110" height="52" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="355" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#111111">GPU</text>
+
+  <!-- both arrows into one room -->
+  <line x1="225" y1="352" x2="225" y2="404" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="355" y1="352" x2="355" y2="404" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- one shared storage room -->
+  <path d="M110 432 L290 392 L470 432 Z" fill="#111111"/>
+  <rect x="120" y="432" width="340" height="108" fill="#f3f3f3" stroke="#111111" stroke-width="2.5"/>
+  <text x="290" y="480" text-anchor="middle" font-size="22" font-weight="700" fill="#111111">Shared memory</text>
+  <text x="290" y="508" text-anchor="middle" font-size="16" fill="#595959">one big room for both</text>
+
+  <text x="290" y="586" text-anchor="middle" font-size="24" font-weight="700" fill="#111111">One shared memory pool</text>
+  <text x="290" y="620" text-anchor="middle" font-size="18" fill="#333333">No separate graphics card required</text>
+  <text x="290" y="648" text-anchor="middle" font-size="18" fill="#333333">CPU, GPU and memory are built in together</text>
+
+  <!-- ===== Windows side ===== -->
+  <text x="910" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#111111">Windows PC</text>
+  <text x="910" y="82" text-anchor="middle" font-size="18" fill="#595959">with an NVIDIA graphics card</text>
+
+  <!-- laptop -->
+  <rect x="790" y="104" width="240" height="140" rx="12" fill="#111111"/>
+  <rect x="802" y="116" width="216" height="116" rx="4" fill="#2b2b2b"/>
+  <path d="M760 250 H1060 L1076 270 H744 Z" fill="#d6d6d6" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- CPU and separate GPU -->
+  <rect x="765" y="300" width="110" height="52" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="820" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#111111">CPU</text>
+  <rect x="935" y="300" width="150" height="52" rx="8" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="1010" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#111111">NVIDIA GPU</text>
+
+  <!-- each arrow into its own room -->
+  <line x1="820" y1="352" x2="820" y2="404" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1010" y1="352" x2="1010" y2="404" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- two separate storage rooms -->
+  <path d="M730 432 L820 404 L910 432 Z" fill="#111111"/>
+  <rect x="740" y="432" width="160" height="108" fill="#f3f3f3" stroke="#111111" stroke-width="2.5"/>
+  <text x="820" y="480" text-anchor="middle" font-size="22" font-weight="700" fill="#111111">System RAM</text>
+  <text x="820" y="508" text-anchor="middle" font-size="16" fill="#595959">for the CPU</text>
+
+  <path d="M920 432 L1010 404 L1100 432 Z" fill="#111111"/>
+  <rect x="930" y="432" width="160" height="108" fill="#f3f3f3" stroke="#111111" stroke-width="2.5"/>
+  <text x="1010" y="480" text-anchor="middle" font-size="22" font-weight="700" fill="#111111">VRAM</text>
+  <text x="1010" y="508" text-anchor="middle" font-size="16" fill="#595959">on the graphics card</text>
+
+  <text x="910" y="586" text-anchor="middle" font-size="24" font-weight="700" fill="#111111">Two separate memory pools</text>
+  <text x="910" y="620" text-anchor="middle" font-size="18" fill="#333333">A dedicated GPU helps run larger AI models faster</text>
+  <text x="910" y="648" text-anchor="middle" font-size="18" fill="#333333">The model has to fit in the GPU's VRAM</text>
+</svg>

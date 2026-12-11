@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Basics | Local LLM Lab</title>
+  <meta name="description" content="What model parameters are, how LLM sizes compare, and what quantization means.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Local LLM Lab</a>
+    <nav class="nav-band" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">LLM Basics</a></li>
+        <li><a href="local.html">On Your Computer</a></li>
+        <li><a href="checker.html">Hardware Checker</a></li>
+        <li><a href="why-local.html">Why Local?</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <h1>LLM basics: types and sizes</h1>
+      <p class="updated">Last updated: <time datetime="2026-11-27">November 27, 2026</time></p>
+    </div>
+
+    <section class="panel" aria-labelledby="llm-heading">
+      <h2 id="llm-heading">What is an LLM?</h2>
+      <p>
+        A large language model (LLM) reads the text you give it and writes a reply by
+        predicting the next word, over and over.
+      </p>
+      <figure class="diagram">
+        <img src="images/llm-what.svg" width="760" height="280"
+             alt="Diagram: a prompt asking for an email to a professor goes into the model, a network of connected dots labeled billions of learned numbers, and a reply comes out written one word at a time.">
+        <figcaption>A prompt goes in, the model predicts a reply one word at a time.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" aria-labelledby="params-heading">
+      <h2 id="params-heading">What is a parameter?</h2>
+      <p>
+        LLM parameters are the settings that control and optimize a large language model’s (LLM) output and behavior. 
+        Trainable parameters include weights and biases and are configured as a large language model (LLM) learns from its training dataset. 
+        Hyperparameters are external to the model, guiding its learning process, determining its structure and shaping its output.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="tiers-heading">
+      <h2 id="tiers-heading">Model size tiers</h2>
+      <p>Bigger models usually give better answers, but they need more memory to run.</p>
+      <figure class="diagram">
+        <img src="images/model-sizes.svg" width="680" height="270"
+             alt="Four circles sized by parameter count: 1B is tiny at about 1.3 GB, 8B is small at about 5 GB, 32B is medium at about 20 GB, and 70B is large at about 43 GB.">
+        <figcaption>Circle area matches parameter count. Sizes are approximate 4-bit downloads.    <section class="panel" aria-labelledby="families-heading">
+      <h2 id="families-heading">Model families</h2>
+      <ul class="logo-row">
+        <li>
+          <img src="images/logo-llama.png" alt="Meta AI Llama logo" width="245" height="104">
+          <p>Llama, by Meta</p>
+        </li>
+        <li>
+          <img src="images/logo-qwen.webp" alt="Qwen logo" width="474" height="474">
+          <p>Qwen, by Alibaba</p>
+        </li>
+        <li>
+          <img src="images/logo-gemma.webp" alt="Gemma logo" width="474" height="301">
+          <p>Gemma, by Google</p>
+        </li>
+      </ul>
+      <p class="note">Logos belong to their companies and are shown only to identify each model family.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Popular open model families and the sizes they come in</caption>
+          <thead>
+            <tr>
+              <th scope="col">Family</th>
+              <th scope="col">Version</th>
+              <th scope="col">Sizes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Llama (Meta)</th>
+              <td>Llama 3.2</td>
+              <td>1B, 3B</td>
+            </tr>
+            <tr>
+              <th scope="row">Llama (Meta)</th>
+              <td>Llama 3.1</td>
+              <td>8B, 70B</td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen (Alibaba)</th>
+              <td>Qwen3</td>
+              <td>0.6B, 1.7B, 4B, 8B, 14B, 32B</td>
+            </tr>
+            <tr>
+              <th scope="row">Gemma (Google)</th>
+              <td>Gemma 3</td>
+              <td>1B, 4B, 12B, 27B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>How they differ</caption>
+          <thead>
+            <tr>
+              <th scope="col">Family</th>
+              <th scope="col">Best at</th>
+              <th scope="col">Reads at once</th>
+              <th scope="col">License</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Llama</th>
+              <td>Works with the most tools</td>
+              <td>128K tokens</td>
+              <td>Meta's own, sign in to download</td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen</th>
+              <td>Coding, 100+ languages</td>
+              <td>32K tokens</td>
+              <td>Apache 2.0, free to use</td>
+            </tr>
+            <tr>
+              <th scope="row">Gemma</th>
+              <td>Questions and images</td>
+              <td>128K tokens</td>
+              <td>Apache 2.0 (Gemma 4)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        A token is about three-quarters of a word. From each model's Hugging Face page and a
+        2026 Dasroot guide, listed on <a href="why-local.html#resources-heading">Why Local?</a>
+      </p>
+    </section>
+
+     <p class="next-link"><a href="local.html">Next: LLMs on your computer</a></p>
+  </main>
+
+  <button id="to-top" class="to-top" type="button" hidden>Back to top</button>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Local LLM Lab. A SI 539 project by Isaac Tung.</p>
+    <p>Model sizes and hardware advice are estimates and change as new models come out.</p>
+  </footer>
+</body>
+</html>
